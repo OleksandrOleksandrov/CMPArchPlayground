@@ -1,7 +1,7 @@
 package com.oleksandrov.cmp.arch.playground.epic.details.screen
 
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -34,12 +34,13 @@ fun EpicDetailsScreen(
     }
 
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets.safeDrawing,
         containerColor = Theme.color.themeNColor.n50,
     ) { scaffoldPaddingValues ->
         EpicDetailsContent(
-            modifier = Modifier.padding(scaffoldPaddingValues),
+            modifier = Modifier,
+            padding = scaffoldPaddingValues,
             state = state,
         )
     }
