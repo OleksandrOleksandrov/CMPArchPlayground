@@ -1,39 +1,122 @@
 package com.oleksandrov.cmp.arch.playground.epic.details.screen.composable
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
+import coil3.ColorImage
+import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
-import coil3.toUri
+import coil3.compose.AsyncImagePreviewHandler
+import coil3.compose.LocalAsyncImagePreviewHandler
 import com.oleksandrov.cmp.arch.playground.epic.details.model.EpicUiModel
+import com.oleksandrov.cmp.arch.playground.presentation.core.styling.theme.AppTheme
+import com.oleksandrov.cmp.arch.playground.presentation.core.styling.theme.core.Theme
+import com.oleksandrov.cmp.arch.playground.presentation.core.ui.component.CommonBodyText
+import com.oleksandrov.cmp.arch.playground.presentation.core.ui.preview.AppPreview5Dot5Inch
+import com.oleksandrov.cmp.arch.playground.presentation.core.ui.preview.AppPreviewAll
 
 @Composable
 internal fun EpicDetailsView(
     modifier: Modifier,
-    model: EpicUiModel? = null,
+    model: EpicUiModel,
+    paddingValues: PaddingValues,
 ) {
-    Column(
-        modifier = modifier,
-    ) {
-        Text(
-            model?.caption.orEmpty() + model?.date,
-        )
-
-        AsyncImage(
-            model = model?.image?.toUri(),
-            contentScale = ContentScale.FillWidth,
-            contentDescription = null,
-            alignment = Alignment.CenterStart,
-            modifier = Modifier
-                .fillMaxWidth(),
-            onError = { state ->
-                println("Coil Error on iOS: ${state.result.throwable.message}")
-                state.result.throwable.printStackTrace()
+    with(model) {
+        ElevatedCard(
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = Theme.spacing.space6,
+            ),
+            modifier = modifier.padding(paddingValues)
+                .padding(horizontal = Theme.spacing.space8),
+        ) {
+            Column(
+                modifier = Modifier
+                    .background(Theme.color.themeBnColor.bn50)
+                    .padding(Theme.spacing.space16),
+            ) {
+                CommonBodyText(
+                    text = "$caption $date",
+                    modifier = Modifier,
+                )
+                Spacer(modifier = Modifier.size(Theme.spacing.space16))
+                AsyncImage(
+                    model = image,
+                    contentScale = ContentScale.FillWidth,
+                    contentDescription = caption,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(Theme.corner.corner8)),
+                    alignment = Alignment.CenterStart,
+                    placeholder = Empty.Empty?.let { rememberVectorPainter(it) },
+                    onError = { state ->
+                        val throwable = state.result.throwable
+                        println("Coil Error EpicDetailsView: ${throwable.message}")
+                        throwable.printStackTrace()
+                    }
+                )
             }
-        )
+        }
+    }
+}
+
+val epicUiModelPreview = EpicUiModel(
+    identifier = "1",
+    image = "",
+    caption = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    date = "2023-10-01"
+)
+
+@OptIn(ExperimentalCoilApi::class)
+@Composable
+@AppPreviewAll
+private fun EpicDetailsView_Preview() {
+    AppTheme {
+        val previewHandler = AsyncImagePreviewHandler {
+            ColorImage(Color.Red.toArgb())
+        }
+
+        CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
+            EpicDetailsView(
+                modifier = Modifier,
+                model = epicUiModelPreview,
+                paddingValues = PaddingValues(),
+            )
+        }
+    }
+}
+
+@Composable
+@AppPreview5Dot5Inch
+private fun EpicDetailsViewDark_Preview() {
+    AppTheme(
+        useDarkTheme = true,
+    ) {
+        val previewHandler = AsyncImagePreviewHandler {
+            ColorImage(Color.Red.toArgb())
+        }
+
+        CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
+            EpicDetailsView(
+                modifier = Modifier,
+                model = epicUiModelPreview,
+                paddingValues = PaddingValues(),
+            )
+        }
     }
 }
