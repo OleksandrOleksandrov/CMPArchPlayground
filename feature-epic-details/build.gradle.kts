@@ -59,7 +59,6 @@ kotlin {
                 implementation(project(":common-kotlin"))
                 implementation(project(":common-mapper"))
                 implementation(project(":domain-epic"))
-                implementation(project(":data-epic")) // TODO remove when extansions are moved to another module
                 implementation(project(":presentation-core-platform"))
                 implementation(project(":presentation-core-styling"))
                 implementation(project(":presentation-core-ui"))
