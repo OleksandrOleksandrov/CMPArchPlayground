@@ -5,16 +5,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.oleksandrov.cmp.arch.playground.epic.model.EpicUiModel
 import com.oleksandrov.cmp.arch.playground.presentation.core.styling.theme.AppTheme
 import com.oleksandrov.cmp.arch.playground.presentation.core.styling.theme.core.Theme
 import com.oleksandrov.cmp.arch.playground.presentation.core.ui.component.CommonBodyText
+import com.oleksandrov.cmp.arch.playground.presentation.core.ui.dropShadow
 import com.oleksandrov.cmp.arch.playground.presentation.core.ui.preview.AppPreview5Dot5Inch
 import com.oleksandrov.cmp.arch.playground.presentation.core.ui.preview.AppPreviewAll
 
@@ -23,26 +24,27 @@ internal fun EPICListItem(
     modifier: Modifier,
     item: EpicUiModel,
 ) {
-    ElevatedCard(
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = Theme.spacing.space6
-        ),
-        modifier = modifier,
+    val roundedCornerShape = RoundedCornerShape(Theme.corner.corner4)
+    Column(
+        modifier = modifier
+            .padding(horizontal = Theme.spacing.space8)
+            .dropShadow(
+                blur = Theme.spacing.space6,
+                offsetY = 0.dp,
+                shape = roundedCornerShape,
+            ).background(
+                shape = roundedCornerShape,
+                color = Theme.color.themeBnColor.bn50,
+            ).padding(Theme.spacing.space12),
     ) {
-        Column(
-            modifier = Modifier
-                .background(Theme.color.themeBnColor.bn50)
-                .padding(Theme.spacing.space12),
-        ) {
-            CommonBodyText(
-                text = item.caption.orEmpty(),
-            )
-            CommonBodyText(
-                modifier = Modifier.fillMaxWidth(),
-                text = item.date.orEmpty(),
-                textAlign = TextAlign.End,
-            )
-        }
+        CommonBodyText(
+            text = item.caption.orEmpty(),
+        )
+        CommonBodyText(
+            modifier = Modifier.fillMaxWidth(),
+            text = item.date.orEmpty(),
+            textAlign = TextAlign.End,
+        )
     }
 }
 

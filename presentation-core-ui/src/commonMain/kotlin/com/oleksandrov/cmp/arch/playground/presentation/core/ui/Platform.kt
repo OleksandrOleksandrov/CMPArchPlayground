@@ -1,3 +1,5 @@
 package com.oleksandrov.cmp.arch.playground.presentation.core.ui
 
-expect fun platform(): String
+import androidx.compose.ui.graphics.Paint
+
+internal expect fun Paint.setMaskFilter(blurRadius: Float)
